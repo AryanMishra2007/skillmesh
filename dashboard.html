@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | SkillMesh</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        .dashboard-page {
+            min-height: 70vh;
+            background: var(--surface);
+            padding: 42px 6% 70px;
+        }
+
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ----------------------------------------------------
+           Premium Interactive Hero Banner
+           ---------------------------------------------------- */
+        .dashboard-hero-banner {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #093322 0%, #126343 45%, #16865B 80%, #209E6D 100%);
+            border-radius: 20px;
+            padding: 34px 38px 30px;
+            margin-bottom: 28px;
+            box-shadow: 0 16px 40px rgba(16, 76, 53, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #FFFFFF;
+        }
+
+        .hero-bg-accent-1 {
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            top: -160px;
+            right: -100px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 70%);
+            pointer-events: none;
+        }
+
+        .hero-bg-accent-2 {
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            bottom: -130px;
+            left: 20%;
+            background: radial-gradient(circle, rgba(72, 229, 155, 0.18) 0%, rgba(72, 229, 155, 0) 70%);
+            pointer-events: none;
+        }
+
+        .hero-top-row {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+        }
+
+        .hero-badge-term {
+            background: rgba(0, 0, 0, 0.2);
+            color: #C2ECD6;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-greeting {
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            font-weight: 800;
+            color: #FFFFFF;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-description {
+            font-size: 1.02rem;
+            color: #E0F5E9;
+            line-height: 1.5;
+            margin-bottom: 26px;
+            max-width: 850px;
+        }
+
+        .hero-skill-pill {
+            display: inline-block;
+            padding: 3px 11px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #FFFFFF;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            vertical-align: middle;
+        }
+
+        /* Hero Stats Dock */
+        .hero-stats-dock {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .hero-stat-card {
+            background: rgba(255, 255, 255, 0.13);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 14px;
+            padding: 15px 17px;
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-decoration: none;
+            transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+
+        .hero-stat-card:hover {
+            background: rgba(255, 255, 255, 0.22);
+            border-color: rgba(255, 255, 255, 0.45);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+        }
+
+        .hero-stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .hero-stat-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #D1EFE0;
+        }
+
+        .hero-stat-badge {
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.22);
+            color: #FFFFFF;
+        }
+
+        .hero-stat-badge.badge-match {
+            background: #EAF9F1;
+            color: var(--primary);
+        }
+
+        .hero-stat-badge.badge-alert {
+            background: #FFEAA7;
+            color: #8C5B00;
+        }
+
+        .hero-stat-value {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            margin-bottom: 4px;
+        }
+
+        .hero-stat-action {
+            font-size: 0.77rem;
+            color: #B3EBD0;
+            font-weight: 600;
+        }
+
+        /* Hero Tip Banner */
+        .hero-tip-banner {
+            background: rgba(0, 0, 0, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 10px 18px;
+            font-size: 0.86rem;
+            color: #D1EFE0;
+        }
+
+        .hero-tip-text {
+            color: #D1EFE0;
+            font-size: 0.86rem;
+        }
+
+        @media (max-width: 900px) {
+            .hero-stats-dock {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .dashboard-hero-banner {
+                padding: 24px 20px 20px;
+                border-radius: 16px;
+            }
+
+            .hero-stats-dock {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr);
+            gap: 22px;
+            align-items: start;
+        }
+
+        .dashboard-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            min-width: 0;
+        }
+
+        .dashboard-card h2 {
+            font-size: 1.25rem;
+            margin-bottom: 18px;
+        }
+
+        .profile-summary {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .dashboard-avatar {
+            flex-shrink: 0;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 1.6rem;
+            font-weight: 800;
+        }
+
+        .profile-summary h3 {
+            overflow-wrap: anywhere;
+            margin-bottom: 5px;
+        }
+
+        .profile-details {
+            display: grid;
+            gap: 14px;
+        }
+
+        .profile-detail {
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .profile-detail:last-child {
+            border-bottom: none;
+        }
+
+        .profile-detail strong {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 3px;
+            font-size: 0.88rem;
+        }
+
+        .profile-detail p {
+            overflow-wrap: anywhere;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .dashboard-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .dashboard-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 11px 16px;
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            font: inherit;
+            text-decoration: none;
+        }
+
+        .dashboard-button:hover {
+            background: var(--primary-dark);
+        }
+
+        .dashboard-button.secondary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .dashboard-button.secondary:hover {
+            background: var(--primary-light);
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .quick-link {
+            display: block;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface);
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .quick-link:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .quick-link h3 {
+            color: var(--primary);
+            font-size: 1.05rem;
+            margin-bottom: 7px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quick-link p {
+            font-size: 0.88rem;
+            line-height: 1.5;
+        }
+
+        .dashboard-note {
+            margin-top: 22px;
+            padding: 16px;
+            border-radius: 8px;
+            background: var(--primary-light);
+            color: var(--text);
+            font-size: 0.9rem;
+            border: 1px solid #C6E7D3;
+        }
+
+        .dashboard-note p {
+            color: var(--text);
+        }
+
+        @media (max-width: 800px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .dashboard-page {
+                padding: 30px 18px 48px;
+            }
+
+            .dashboard-card {
+                padding: 19px;
+            }
+
+            .quick-links {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav aria-label="Main navigation">
+
+            <a href="index.html" class="logo">SkillMesh</a>
+
+            <div class="nav-links">
+                <a href="explore.html">Explore</a>
+                <a href="requests.html">Requests</a>
+                <a href="sessions.html">Sessions</a>
+                <a href="reviews.html">Reviews</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="notifications.html" title="Notifications" class="btn btn-secondary btn-sm">
+                    <span>Alerts</span>
+                </a>
+                <a href="edit-profile.html" class="dashboard-button" style="padding: 8px 14px; font-size: 0.86rem;">
+                    Edit Profile
+                </a>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- Dashboard -->
+    <main class="dashboard-page">
+
+        <div class="dashboard-container">
+
+            <!-- Interactive Hero Banner -->
+            <section class="dashboard-hero-banner">
+                <div class="hero-bg-accent-1" aria-hidden="true"></div>
+                <div class="hero-bg-accent-2" aria-hidden="true"></div>
+
+                <div class="hero-content">
+                    <!-- Top Status Row -->
+                    <div class="hero-top-row">
+                        <span class="hero-badge hero-badge-term" id="hero-term-badge">Spring Term · Campus Exchange</span>
+                    </div>
+
+                    <!-- Main Welcome Heading -->
+                    <div class="hero-main">
+                        <h1 class="hero-greeting" id="welcome-heading">Welcome to SkillMesh!</h1>
+                        <p class="hero-description" id="welcome-description">
+                            Mentoring peers in <span class="hero-skill-pill" id="hero-teach-badge">Skills</span> and learning <span class="hero-skill-pill" id="hero-learn-badge">New Topics</span>.
+                        </p>
+                    </div>
+
+                    <!-- Interactive Live Stats Dock -->
+                    <div class="hero-stats-dock">
+                        <a href="requests.html" class="hero-stat-card" id="hero-stat-requests-link">
+                            <div class="hero-stat-header">
+                                <span class="hero-stat-title">Session Requests</span>
+                                <span class="hero-stat-badge" id="hero-stat-requests-badge">Live</span>
+                            </div>
+                            <div class="hero-stat-value" id="hero-stat-requests">0 Pending</div>
+                            <div class="hero-stat-action">Review incoming &rarr;</div>
+                        </a>
+
+                        <a href="sessions.html" class="hero-stat-card">
+                            <div class="hero-stat-header">
+                                <span class="hero-stat-title">Active Sessions</span>
+                                <span class="hero-stat-badge">Scheduled</span>
+                            </div>
+                            <div class="hero-stat-value" id="hero-stat-sessions">0 Upcoming</div>
+                            <div class="hero-stat-action">View schedule &rarr;</div>
+                        </a>
+
+                        <a href="reviews.html" class="hero-stat-card">
+                            <div class="hero-stat-header">
+                                <span class="hero-stat-title">Peer Reputation</span>
+                                <span class="hero-stat-badge">Rating</span>
+                            </div>
+                            <div class="hero-stat-value" id="hero-stat-rating">★ 5.0 (0 reviews)</div>
+                            <div class="hero-stat-action">Check feedback &rarr;</div>
+                        </a>
+
+                        <a href="explore.html" class="hero-stat-card" id="hero-match-card">
+                            <div class="hero-stat-header">
+                                <span class="hero-stat-title">Skill Matches</span>
+                                <span class="hero-stat-badge badge-match">Recommended</span>
+                            </div>
+                            <div class="hero-stat-value" id="hero-stat-matches">Find Tutors</div>
+                            <div class="hero-stat-action" id="hero-match-subtext">For your learning goal &rarr;</div>
+                        </a>
+                    </div>
+
+                    <!-- Campus Motivation & Note -->
+                    <div class="hero-tip-banner">
+                        <div class="hero-tip-text">
+                            <span id="hero-tip-content">Teaching what you know solidifies your own retention and recall by up to 90%.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <div class="dashboard-grid">
+
+                <!-- Profile summary -->
+                <section class="dashboard-card">
+
+                    <h2>Your Profile</h2>
+
+                    <div class="profile-summary">
+
+                        <div
+                            class="dashboard-avatar"
+                            id="dashboard-avatar"
+                            aria-hidden="true"
+                        >
+                            S
+                        </div>
+
+                        <div>
+                            <h3 id="profile-name">Student</h3>
+                            <p id="profile-course">Your course</p>
+                            <p id="profile-email" style="font-size: 0.83rem; color: var(--text-muted); margin-top: 3px;">student@campus.edu</p>
+                        </div>
+
+                    </div>
+
+                    <div class="profile-details">
+
+                        <div class="profile-detail">
+                            <strong>
+                                Skill you can teach
+                            </strong>
+                            <p id="profile-teach-skill">Not added yet</p>
+                        </div>
+
+                        <div class="profile-detail">
+                            <strong>
+                                Skill you want to learn
+                            </strong>
+                            <p id="profile-learn-skill">Not added yet</p>
+                        </div>
+
+                        <div class="profile-detail">
+                            <strong>
+                                Availability
+                            </strong>
+                            <p id="profile-availability">Not added yet</p>
+                        </div>
+
+                    </div>
+
+                    <div class="dashboard-actions">
+                        <a
+                            href="edit-profile.html"
+                            class="dashboard-button"
+                        >
+                            Edit Profile
+                        </a>
+
+                        <button
+                            type="button"
+                            class="dashboard-button secondary"
+                            id="logout-button"
+                        >
+                            Log Out
+                        </button>
+                    </div>
+
+                </section>
+
+
+                <!-- Main dashboard shortcuts -->
+                <div>
+
+                    <section class="dashboard-card">
+
+                        <h2>Your Learning Space</h2>
+
+                        <div class="quick-links">
+
+                            <a href="explore.html" class="quick-link">
+                                <h3>
+                                    Explore Students
+                                </h3>
+                                <p>
+                                    Search students across departments who teach skills you want to master.
+                                </p>
+                            </a>
+
+                            <a href="requests.html" class="quick-link">
+                                <h3>
+                                    Learning Requests
+                                </h3>
+                                <p>
+                                    Accept incoming requests or manage tutoring requests you've sent.
+                                </p>
+                            </a>
+
+                            <a href="sessions.html" class="quick-link">
+                                <h3>
+                                    My Sessions
+                                </h3>
+                                <p>
+                                    View scheduled appointments, venue details, and mark completed sessions.
+                                </p>
+                            </a>
+
+                            <a href="notifications.html" class="quick-link">
+                                <h3>
+                                    Notifications
+                                </h3>
+                                <p>
+                                    View alerts, acceptances, and session updates from fellow students.
+                                </p>
+                            </a>
+
+                            <a href="reviews.html" class="quick-link">
+                                <h3>
+                                    Peer Reviews
+                                </h3>
+                                <p>
+                                    Check ratings and leave constructive feedback for peer tutors.
+                                </p>
+                            </a>
+
+                            <a href="explore.html" class="quick-link">
+                                <h3>
+                                    Skill Exchanges
+                                </h3>
+                                <p>
+                                    Discover learners interested in what you can teach for a mutual exchange.
+                                </p>
+                            </a>
+
+                        </div>
+
+                    </section>
+
+                    <div class="dashboard-note">
+                        <p>
+                            <strong>Campus Demo Project:</strong>
+                            All peer requests, interactive 1-on-1 sessions, notifications, and peer feedback reviews are fully functional using client-side browser storage.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+        <a href="index.html" class="logo">SkillMesh</a>
+        <p>Learn Together. Grow Together.</p>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="explore.html">Explore</a>
+            <a href="sessions.html">Sessions</a>
+            <a href="reviews.html">Reviews</a>
+            <a href="admin.html">Faculty / Admin Panel</a>
+        </div>
+        <p>&copy; 2026 SkillMesh. Student skill exchange prototype.</p>
+    </footer>
+
+
+    <script src="js/storage.js"></script>
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>
