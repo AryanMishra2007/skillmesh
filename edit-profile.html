@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile | SkillMesh</title>
+    <meta name="description" content="Update your student profile and skills on SkillMesh.">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <nav aria-label="Main navigation">
+            <a href="index.html" class="logo">SkillMesh</a>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="explore.html">Explore</a>
+                <a href="requests.html">Requests</a>
+                <a href="sessions.html">Sessions</a>
+                <a href="reviews.html">Reviews</a>
+            </div>
+            <div class="nav-actions">
+                <a href="notifications.html" title="Notifications" class="btn btn-secondary btn-sm">
+                    Alerts
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-container">
+        <div class="page-header">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <div>
+                    <h1>Edit Student Profile</h1>
+                    <p>Keep your skills, availability, and academic details up to date for peer matching.</p>
+                </div>
+                <a href="dashboard.html" class="btn btn-secondary">
+                    Back to Dashboard
+                </a>
+            </div>
+        </div>
+
+        <section class="form-panel" style="margin: 0 auto;">
+            <form id="edit-profile-form">
+                <div class="form-group">
+                    <label for="student-name">
+                        Full Name
+                    </label>
+                    <input type="text" id="student-name" name="name" required minlength="2" maxlength="60">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="student-course">Degree / Department</label>
+                        <select id="student-course" name="course" required>
+                            <option value="B.Tech CSE">B.Tech CSE</option>
+                            <option value="B.Tech IT">B.Tech IT</option>
+                            <option value="BCA">BCA</option>
+                            <option value="MCA">MCA</option>
+                            <option value="B.Tech ECE">B.Tech ECE</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="student-year">Year of Study</label>
+                        <select id="student-year" name="year" required>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="teach-skill">
+                            Skill I Can Teach
+                        </label>
+                        <input type="text" id="teach-skill" name="teachSkill" required maxlength="60" placeholder="e.g. Python Basics, UI Design">
+                        <span class="form-help">What you are comfortable mentoring peers in.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="learn-skill">
+                            Skill I Want to Learn
+                        </label>
+                        <input type="text" id="learn-skill" name="learnSkill" required maxlength="60" placeholder="e.g. React, SQL, Photography">
+                        <span class="form-help">The topic you want help from other students on.</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="availability">
+                        Availability
+                    </label>
+                    <select id="availability" name="availability" required>
+                        <option value="Weekday mornings">Weekday mornings</option>
+                        <option value="Weekday evenings">Weekday evenings</option>
+                        <option value="Weekends">Weekends</option>
+                        <option value="Flexible">Flexible</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="student-bio">
+                        About Me / Peer Introduction
+                    </label>
+                    <textarea id="student-bio" name="bio" rows="4" placeholder="Briefly describe your background, interests, or project goals..."></textarea>
+                </div>
+
+                <div style="display: flex; gap: 12px; margin-top: 24px;">
+                    <button type="submit" class="btn btn-primary">
+                        Save Profile Changes
+                    </button>
+                    <a href="dashboard.html" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <a href="index.html" class="logo">SkillMesh</a>
+        <p>Learn Together. Grow Together.</p>
+        <p>&copy; 2026 SkillMesh. Student skill exchange prototype.</p>
+    </footer>
+
+    <script src="js/storage.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const storage = window.SkillMeshStorage;
+            if (!storage) return;
+
+            const current = storage.getCurrentStudent();
+            if (!current) {
+                window.location.replace("auth.html");
+                return;
+            }
+
+            // Fill form with current student values
+            document.getElementById("student-name").value = current.name || "";
+            document.getElementById("student-course").value = current.course || "B.Tech CSE";
+            document.getElementById("student-year").value = current.year || "1";
+            document.getElementById("teach-skill").value = current.teachSkill || "";
+            document.getElementById("learn-skill").value = current.learnSkill || "";
+            document.getElementById("availability").value = current.availability || "Flexible";
+            document.getElementById("student-bio").value = current.bio || "";
+
+            const form = document.getElementById("edit-profile-form");
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+
+                const updated = {
+                    name: document.getElementById("student-name").value.trim(),
+                    course: document.getElementById("student-course").value,
+                    year: document.getElementById("student-year").value,
+                    teachSkill: document.getElementById("teach-skill").value.trim(),
+                    learnSkill: document.getElementById("learn-skill").value.trim(),
+                    availability: document.getElementById("availability").value,
+                    bio: document.getElementById("student-bio").value.trim()
+                };
+
+                if (!updated.name || !updated.teachSkill || !updated.learnSkill) {
+                    alert("Please fill in all required fields.");
+                    return;
+                }
+
+                if (updated.teachSkill.toLowerCase() === updated.learnSkill.toLowerCase()) {
+                    alert("The skill you teach should be different from the skill you want to learn.");
+                    return;
+                }
+
+                const success = storage.updateStudent(current.id, updated);
+                if (success) {
+                    alert("Profile updated successfully!");
+                    window.location.href = "dashboard.html";
+                } else {
+                    alert("Could not update profile. Please try again.");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
