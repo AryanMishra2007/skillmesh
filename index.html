@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkillMesh - Student Marketplace</title>
+
+    <meta
+        name="description"
+        content="SkillMesh helps students share skills, learn from peers, and grow together."
+    >
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- Header and Navigation -->
+    <header>
+        <nav aria-label="Main navigation">
+
+            <a href="index.html" class="logo">SkillMesh</a>
+
+            <div class="nav-links">
+                <a href="#categories">Explore Skills</a>
+                <a href="#students">Featured Students</a>
+                <a href="explore.html">Browse All</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="auth.html">Log in</a>
+                <a href="auth.html">Join SkillMesh</a>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- Main Homepage Content -->
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <p class="eyebrow">LEARN • SHARE • GROW</p>
+
+            <h1>
+                Your skills are valuable.
+                <br>
+                Share them with your campus.
+            </h1>
+
+            <p class="hero-description">
+                Learn something new from fellow students and share
+                what you already know. Peer tutoring and mutual skill exchange
+                made easy for college campuses.
+            </p>
+
+            <div class="hero-actions">
+                <a href="explore.html">Explore Students</a>
+                <a href="auth.html">Join the Community</a>
+            </div>
+
+        </section>
+
+
+        <!-- Skill Categories -->
+        <section id="categories" class="categories">
+
+            <h2>Explore Skills</h2>
+
+            <p>
+                Discover skills you want to learn or find students
+                who can learn from you.
+            </p>
+
+            <div class="category-list">
+
+                <a href="explore.html?skill=Programming">
+                    Programming
+                </a>
+
+                <a href="explore.html?skill=Web%20Development">
+                    Web Development
+                </a>
+
+                <a href="explore.html?skill=Design">
+                    UI/UX Design
+                </a>
+
+                <a href="explore.html?skill=Video%20Editing">
+                    Video Editing
+                </a>
+
+                <a href="explore.html?skill=Communication">
+                    Communication
+                </a>
+
+                <a href="explore.html?skill=Photography">
+                    Photography
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Featured Students & Skills Never-Ending Marquee Showcase -->
+        <section id="students" class="featured-students showcase-section">
+
+            <div class="showcase-header">
+                <p class="eyebrow" style="margin-bottom: 8px;">CAMPUS TALENT &amp; SKILL EXCHANGE</p>
+                <h2>Meet Your Fellow Learners</h2>
+                <p class="showcase-subtitle">
+                    Connect with fellow campus peers ready to share skills and collaborate.
+                    <br>
+                    <span class="pause-hint">💡 Hover any skill or peer card to pause movement</span>
+                </p>
+            </div>
+
+            <!-- Track 1: In-Demand Skills Marquee (Moving Left-to-Right) -->
+            <div class="marquee-label">
+                <span>In-Demand Skills on Campus (Moving &rarr;)</span>
+            </div>
+
+            <div class="marquee-container" aria-label="Campus skills carousel">
+                <div class="marquee-track marquee-track-right">
+                    <!-- Group 1 -->
+                    <div class="marquee-group">
+                        <a href="explore.html?skill=Python" class="skill-marquee-chip">
+                            <span class="chip-icon">🐍</span>
+                            <span>Python Basics</span>
+                            <span class="chip-tag">Programming</span>
+                        </a>
+                        <a href="explore.html?skill=UI/UX" class="skill-marquee-chip">
+                            <span class="chip-icon">🎨</span>
+                            <span>UI/UX &amp; Figma</span>
+                            <span class="chip-tag">Design</span>
+                        </a>
+                        <a href="explore.html?skill=Web" class="skill-marquee-chip">
+                            <span class="chip-icon">🌐</span>
+                            <span>Full-Stack Web Dev</span>
+                            <span class="chip-tag">Development</span>
+                        </a>
+                        <a href="explore.html?skill=Video" class="skill-marquee-chip">
+                            <span class="chip-icon">🎬</span>
+                            <span>Video Editing &amp; FX</span>
+                            <span class="chip-tag">Media</span>
+                        </a>
+                        <a href="explore.html?skill=Database" class="skill-marquee-chip">
+                            <span class="chip-icon">💾</span>
+                            <span>Database &amp; SQL</span>
+                            <span class="chip-tag">Data</span>
+                        </a>
+                        <a href="explore.html?skill=React" class="skill-marquee-chip">
+                            <span class="chip-icon">⚡</span>
+                            <span>React &amp; Next.js</span>
+                            <span class="chip-tag">Frontend</span>
+                        </a>
+                        <a href="explore.html?skill=Photography" class="skill-marquee-chip">
+                            <span class="chip-icon">📸</span>
+                            <span>Photography &amp; Lighting</span>
+                            <span class="chip-tag">Media</span>
+                        </a>
+                        <a href="explore.html?skill=Programming" class="skill-marquee-chip">
+                            <span class="chip-icon">🧩</span>
+                            <span>Data Structures (DSA)</span>
+                            <span class="chip-tag">CSE Core</span>
+                        </a>
+                        <a href="explore.html?skill=Mobile" class="skill-marquee-chip">
+                            <span class="chip-icon">📱</span>
+                            <span>Flutter &amp; Android</span>
+                            <span class="chip-tag">Mobile</span>
+                        </a>
+                        <a href="explore.html?skill=Machine" class="skill-marquee-chip">
+                            <span class="chip-icon">🤖</span>
+                            <span>Machine Learning</span>
+                            <span class="chip-tag">AI / Data</span>
+                        </a>
+                        <a href="explore.html?skill=Communication" class="skill-marquee-chip">
+                            <span class="chip-icon">🎤</span>
+                            <span>Public Speaking</span>
+                            <span class="chip-tag">Comm</span>
+                        </a>
+                        <a href="explore.html?skill=Cloud" class="skill-marquee-chip">
+                            <span class="chip-icon">☁️</span>
+                            <span>Cloud &amp; DevOps</span>
+                            <span class="chip-tag">DevOps</span>
+                        </a>
+                    </div>
+
+                    <!-- Group 2 (Exact duplicate for seamless infinite loop) -->
+                    <div class="marquee-group" aria-hidden="true">
+                        <a href="explore.html?skill=Python" class="skill-marquee-chip" tabindex="-1">
+                            <span class="chip-icon">🐍</span>
+                            <span>Python Basics</span>
+                            <span class="chip-tag">Programming</span>
+                        </a>
+                        <a href="explore.html?skill=UI/UX" class="skill-marquee-chip" tabindex="-1">
+                            <span class="chip-icon">🎨</span>
+                            <span>UI/UX &amp; Figma</span>
+                            <span class="chip-tag">Design</span>
+                        </a>
+                        <a href="explore.html?skill=Web" class="skill-marquee-chip" tabindex="-1">
+                            <span class="chip-icon">🌐</span>
+                            <span>Full-Stack Web Dev</span>
+                            <span class="chip-tag">Development</span>
+                        </a>
+                        <a href="explore.html?skill=Video" class="skill-marquee-chip" tabindex="-1">
+                            <span class="chip-icon">🎬</span>
+                            <span>Video Editing &amp; FX</span>
+                            <span class="chip-tag">Media</span>
+                        </a>
+                        <a href="explore.html?skill=Database" class="skill-marquee-chip" tabindex="-1">
+                            <span class="chip-icon">💾</span>
+                            <span>Database &amp; SQL</span>
+                            <span class="chip-tag">Data</span>
+                        </a>
+                        <a href="explore.html?skill=React" class="skill-marquee-chip" tabindex="-1">
+                            <span class="chip-icon">⚡</span>
+                            <span>React &amp; Next.js</span>
+                            <span class="chip-tag">Frontend</span>
+                        </a>
+                        <a href="explore.html?skill=Photography" class="skill-marquee-chip" tabindex="-1">
+                            <span class="chip-icon">📸</span>
+                            <span>Photography &amp; Lighting</span>
+                            <span class="chip-tag">Media</span>
+                        </a>
+                        <a href="explore.html?skill=Programming" class="skill-marquee-chip" tabindex="-1">
+                            <span class="chip-icon">🧩</span>
+                            <span>Data Structures (DSA)</span>
+                            <span class="chip-tag">CSE Core</span>
+                        </a>
+                        <a href="explore.html?skill=Mobile" class="skill-marquee-chip" tabindex="-1">
+                            <span class="chip-icon">📱</span>
+                            <span>Flutter &amp; Android</span>
+                            <span class="chip-tag">Mobile</span>
+                        </a>
+                        <a href="explore.html?skill=Machine" class="skill-marquee-chip" tabindex="-1">
+                            <span class="chip-icon">🤖</span>
+                            <span>Machine Learning</span>
+                            <span class="chip-tag">AI / Data</span>
+                        </a>
+                        <a href="explore.html?skill=Communication" class="skill-marquee-chip" tabindex="-1">
+                            <span class="chip-icon">🎤</span>
+                            <span>Public Speaking</span>
+                            <span class="chip-tag">Comm</span>
+                        </a>
+                        <a href="explore.html?skill=Cloud" class="skill-marquee-chip" tabindex="-1">
+                            <span class="chip-icon">☁️</span>
+                            <span>Cloud &amp; DevOps</span>
+                            <span class="chip-tag">DevOps</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Track 2: Fellow Peers / Students Marquee (Moving Right-to-Left, the OTHER way!) -->
+            <div class="marquee-label" style="margin-top: 26px;">
+                <span>Active Campus Peers (&larr; Moving Opposite)</span>
+            </div>
+
+            <div class="marquee-container" aria-label="Campus peers carousel">
+                <div class="marquee-track marquee-track-left">
+                    <!-- Group 1 -->
+                    <div class="marquee-group peer-marquee-group-1">
+                        <!-- Card 1 -->
+                        <article class="marquee-peer-card">
+                            <div class="peer-card-header">
+                                <div class="peer-card-avatar" aria-hidden="true">A</div>
+                                <div class="peer-card-title">
+                                    <h3>Aarav Sharma</h3>
+                                    <span>B.Tech CSE · Year 1</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-skills">
+                                <div class="peer-skill-row">
+                                    <strong>Teaches:</strong>
+                                    <span class="peer-skill-badge badge-teach">Python Basics</span>
+                                </div>
+                                <div class="peer-skill-row">
+                                    <strong>Learns:</strong>
+                                    <span class="peer-skill-badge badge-learn">Web Development</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-meta">
+                                <span>📅 Weekends</span>
+                                <span style="color: #126343; font-weight: 700;">★ 4.9 Rated</span>
+                            </div>
+                            <div class="peer-card-actions">
+                                <a href="profile.html?id=student-1" class="btn-peer-view">View Profile</a>
+                                <a href="requests.html?to=student-1" class="btn-peer-req">Request</a>
+                            </div>
+                        </article>
+
+                        <!-- Card 2 -->
+                        <article class="marquee-peer-card">
+                            <div class="peer-card-header">
+                                <div class="peer-card-avatar" aria-hidden="true">S</div>
+                                <div class="peer-card-title">
+                                    <h3>Simran Kaur</h3>
+                                    <span>B.Tech CSE · Year 2</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-skills">
+                                <div class="peer-skill-row">
+                                    <strong>Teaches:</strong>
+                                    <span class="peer-skill-badge badge-teach">UI/UX Design</span>
+                                </div>
+                                <div class="peer-skill-row">
+                                    <strong>Learns:</strong>
+                                    <span class="peer-skill-badge badge-learn">Programming</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-meta">
+                                <span>📅 Weekday evenings</span>
+                                <span style="color: #126343; font-weight: 700;">★ 5.0 Rated</span>
+                            </div>
+                            <div class="peer-card-actions">
+                                <a href="profile.html?id=student-2" class="btn-peer-view">View Profile</a>
+                                <a href="requests.html?to=student-2" class="btn-peer-req">Request</a>
+                            </div>
+                        </article>
+
+                        <!-- Card 3 -->
+                        <article class="marquee-peer-card">
+                            <div class="peer-card-header">
+                                <div class="peer-card-avatar" aria-hidden="true">R</div>
+                                <div class="peer-card-title">
+                                    <h3>Rohan Verma</h3>
+                                    <span>B.Tech CSE · Year 1</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-skills">
+                                <div class="peer-skill-row">
+                                    <strong>Teaches:</strong>
+                                    <span class="peer-skill-badge badge-teach">Video Editing</span>
+                                </div>
+                                <div class="peer-skill-row">
+                                    <strong>Learns:</strong>
+                                    <span class="peer-skill-badge badge-learn">Photography</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-meta">
+                                <span>📅 Flexible</span>
+                                <span style="color: #126343; font-weight: 700;">★ 4.8 Rated</span>
+                            </div>
+                            <div class="peer-card-actions">
+                                <a href="profile.html?id=student-3" class="btn-peer-view">View Profile</a>
+                                <a href="requests.html?to=student-3" class="btn-peer-req">Request</a>
+                            </div>
+                        </article>
+
+                        <!-- Card 4 -->
+                        <article class="marquee-peer-card">
+                            <div class="peer-card-header">
+                                <div class="peer-card-avatar" aria-hidden="true">P</div>
+                                <div class="peer-card-title">
+                                    <h3>Priya Patel</h3>
+                                    <span>BCA · Year 3</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-skills">
+                                <div class="peer-skill-row">
+                                    <strong>Teaches:</strong>
+                                    <span class="peer-skill-badge badge-teach">Database &amp; SQL</span>
+                                </div>
+                                <div class="peer-skill-row">
+                                    <strong>Learns:</strong>
+                                    <span class="peer-skill-badge badge-learn">React Basics</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-meta">
+                                <span>📅 Weekday mornings</span>
+                                <span style="color: #126343; font-weight: 700;">★ 5.0 Rated</span>
+                            </div>
+                            <div class="peer-card-actions">
+                                <a href="profile.html?id=student-4" class="btn-peer-view">View Profile</a>
+                                <a href="requests.html?to=student-4" class="btn-peer-req">Request</a>
+                            </div>
+                        </article>
+
+                        <!-- Card 5 -->
+                        <article class="marquee-peer-card">
+                            <div class="peer-card-header">
+                                <div class="peer-card-avatar" aria-hidden="true" style="background: #FDF2E9; color: #C05621;">M</div>
+                                <div class="peer-card-title">
+                                    <h3>Maya Chen</h3>
+                                    <span>B.Sc Data Science · Year 2</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-skills">
+                                <div class="peer-skill-row">
+                                    <strong>Teaches:</strong>
+                                    <span class="peer-skill-badge badge-teach">Machine Learning</span>
+                                </div>
+                                <div class="peer-skill-row">
+                                    <strong>Learns:</strong>
+                                    <span class="peer-skill-badge badge-learn">Data Structures</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-meta">
+                                <span>📅 Weekday evenings</span>
+                                <span style="color: #126343; font-weight: 700;">★ 4.9 Rated</span>
+                            </div>
+                            <div class="peer-card-actions">
+                                <a href="profile.html?id=student-1" class="btn-peer-view">View Profile</a>
+                                <a href="requests.html?to=student-1" class="btn-peer-req">Request</a>
+                            </div>
+                        </article>
+
+                        <!-- Card 6 -->
+                        <article class="marquee-peer-card">
+                            <div class="peer-card-header">
+                                <div class="peer-card-avatar" aria-hidden="true" style="background: #F3E8FF; color: #6B21A8;">D</div>
+                                <div class="peer-card-title">
+                                    <h3>Devansh Rao</h3>
+                                    <span>B.Tech IT · Year 2</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-skills">
+                                <div class="peer-skill-row">
+                                    <strong>Teaches:</strong>
+                                    <span class="peer-skill-badge badge-teach">Full-Stack Web</span>
+                                </div>
+                                <div class="peer-skill-row">
+                                    <strong>Learns:</strong>
+                                    <span class="peer-skill-badge badge-learn">Cloud &amp; Docker</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-meta">
+                                <span>📅 Weekends</span>
+                                <span style="color: #126343; font-weight: 700;">★ 4.8 Rated</span>
+                            </div>
+                            <div class="peer-card-actions">
+                                <a href="profile.html?id=student-2" class="btn-peer-view">View Profile</a>
+                                <a href="requests.html?to=student-2" class="btn-peer-req">Request</a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Group 2 (Exact duplicate for seamless infinite loop) -->
+                    <div class="marquee-group peer-marquee-group-2" aria-hidden="true">
+                        <!-- Card 1 -->
+                        <article class="marquee-peer-card">
+                            <div class="peer-card-header">
+                                <div class="peer-card-avatar" aria-hidden="true">A</div>
+                                <div class="peer-card-title">
+                                    <h3>Aarav Sharma</h3>
+                                    <span>B.Tech CSE · Year 1</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-skills">
+                                <div class="peer-skill-row">
+                                    <strong>Teaches:</strong>
+                                    <span class="peer-skill-badge badge-teach">Python Basics</span>
+                                </div>
+                                <div class="peer-skill-row">
+                                    <strong>Learns:</strong>
+                                    <span class="peer-skill-badge badge-learn">Web Development</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-meta">
+                                <span>📅 Weekends</span>
+                                <span style="color: #126343; font-weight: 700;">★ 4.9 Rated</span>
+                            </div>
+                            <div class="peer-card-actions">
+                                <a href="profile.html?id=student-1" class="btn-peer-view" tabindex="-1">View Profile</a>
+                                <a href="requests.html?to=student-1" class="btn-peer-req" tabindex="-1">Request</a>
+                            </div>
+                        </article>
+
+                        <!-- Card 2 -->
+                        <article class="marquee-peer-card">
+                            <div class="peer-card-header">
+                                <div class="peer-card-avatar" aria-hidden="true">S</div>
+                                <div class="peer-card-title">
+                                    <h3>Simran Kaur</h3>
+                                    <span>B.Tech CSE · Year 2</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-skills">
+                                <div class="peer-skill-row">
+                                    <strong>Teaches:</strong>
+                                    <span class="peer-skill-badge badge-teach">UI/UX Design</span>
+                                </div>
+                                <div class="peer-skill-row">
+                                    <strong>Learns:</strong>
+                                    <span class="peer-skill-badge badge-learn">Programming</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-meta">
+                                <span>📅 Weekday evenings</span>
+                                <span style="color: #126343; font-weight: 700;">★ 5.0 Rated</span>
+                            </div>
+                            <div class="peer-card-actions">
+                                <a href="profile.html?id=student-2" class="btn-peer-view" tabindex="-1">View Profile</a>
+                                <a href="requests.html?to=student-2" class="btn-peer-req" tabindex="-1">Request</a>
+                            </div>
+                        </article>
+
+                        <!-- Card 3 -->
+                        <article class="marquee-peer-card">
+                            <div class="peer-card-header">
+                                <div class="peer-card-avatar" aria-hidden="true">R</div>
+                                <div class="peer-card-title">
+                                    <h3>Rohan Verma</h3>
+                                    <span>B.Tech CSE · Year 1</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-skills">
+                                <div class="peer-skill-row">
+                                    <strong>Teaches:</strong>
+                                    <span class="peer-skill-badge badge-teach">Video Editing</span>
+                                </div>
+                                <div class="peer-skill-row">
+                                    <strong>Learns:</strong>
+                                    <span class="peer-skill-badge badge-learn">Photography</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-meta">
+                                <span>📅 Flexible</span>
+                                <span style="color: #126343; font-weight: 700;">★ 4.8 Rated</span>
+                            </div>
+                            <div class="peer-card-actions">
+                                <a href="profile.html?id=student-3" class="btn-peer-view" tabindex="-1">View Profile</a>
+                                <a href="requests.html?to=student-3" class="btn-peer-req" tabindex="-1">Request</a>
+                            </div>
+                        </article>
+
+                        <!-- Card 4 -->
+                        <article class="marquee-peer-card">
+                            <div class="peer-card-header">
+                                <div class="peer-card-avatar" aria-hidden="true">P</div>
+                                <div class="peer-card-title">
+                                    <h3>Priya Patel</h3>
+                                    <span>BCA · Year 3</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-skills">
+                                <div class="peer-skill-row">
+                                    <strong>Teaches:</strong>
+                                    <span class="peer-skill-badge badge-teach">Database &amp; SQL</span>
+                                </div>
+                                <div class="peer-skill-row">
+                                    <strong>Learns:</strong>
+                                    <span class="peer-skill-badge badge-learn">React Basics</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-meta">
+                                <span>📅 Weekday mornings</span>
+                                <span style="color: #126343; font-weight: 700;">★ 5.0 Rated</span>
+                            </div>
+                            <div class="peer-card-actions">
+                                <a href="profile.html?id=student-4" class="btn-peer-view" tabindex="-1">View Profile</a>
+                                <a href="requests.html?to=student-4" class="btn-peer-req" tabindex="-1">Request</a>
+                            </div>
+                        </article>
+
+                        <!-- Card 5 -->
+                        <article class="marquee-peer-card">
+                            <div class="peer-card-header">
+                                <div class="peer-card-avatar" aria-hidden="true" style="background: #FDF2E9; color: #C05621;">M</div>
+                                <div class="peer-card-title">
+                                    <h3>Maya Chen</h3>
+                                    <span>B.Sc Data Science · Year 2</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-skills">
+                                <div class="peer-skill-row">
+                                    <strong>Teaches:</strong>
+                                    <span class="peer-skill-badge badge-teach">Machine Learning</span>
+                                </div>
+                                <div class="peer-skill-row">
+                                    <strong>Learns:</strong>
+                                    <span class="peer-skill-badge badge-learn">Data Structures</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-meta">
+                                <span>📅 Weekday evenings</span>
+                                <span style="color: #126343; font-weight: 700;">★ 4.9 Rated</span>
+                            </div>
+                            <div class="peer-card-actions">
+                                <a href="profile.html?id=student-1" class="btn-peer-view" tabindex="-1">View Profile</a>
+                                <a href="requests.html?to=student-1" class="btn-peer-req" tabindex="-1">Request</a>
+                            </div>
+                        </article>
+
+                        <!-- Card 6 -->
+                        <article class="marquee-peer-card">
+                            <div class="peer-card-header">
+                                <div class="peer-card-avatar" aria-hidden="true" style="background: #F3E8FF; color: #6B21A8;">D</div>
+                                <div class="peer-card-title">
+                                    <h3>Devansh Rao</h3>
+                                    <span>B.Tech IT · Year 2</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-skills">
+                                <div class="peer-skill-row">
+                                    <strong>Teaches:</strong>
+                                    <span class="peer-skill-badge badge-teach">Full-Stack Web</span>
+                                </div>
+                                <div class="peer-skill-row">
+                                    <strong>Learns:</strong>
+                                    <span class="peer-skill-badge badge-learn">Cloud &amp; Docker</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-meta">
+                                <span>📅 Weekends</span>
+                                <span style="color: #126343; font-weight: 700;">★ 4.8 Rated</span>
+                            </div>
+                            <div class="peer-card-actions">
+                                <a href="profile.html?id=student-2" class="btn-peer-view" tabindex="-1">View Profile</a>
+                                <a href="requests.html?to=student-2" class="btn-peer-req" tabindex="-1">Request</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+
+            <p class="section-link" style="margin-top: 36px; text-align: center;">
+                <a href="explore.html" class="btn btn-primary" style="display: inline-flex; align-items: center; justify-content: center; padding: 12px 26px; font-weight: 700; border-radius: 8px; background: var(--primary); color: white;">
+                    <span>Explore All Students &amp; Skills</span>
+                </a>
+            </p>
+
+        </section>
+
+
+        <!-- How It Works -->
+        <section class="how-it-works">
+
+            <h2>How SkillMesh Works</h2>
+
+            <div class="steps">
+
+                <article class="step">
+                    <h3>1. Discover</h3>
+                    <p>
+                        Find fellow students by searching skills, departments, or availability schedule.
+                    </p>
+                </article>
+
+                <article class="step">
+                    <h3>2. Connect</h3>
+                    <p>
+                        Send a peer tutoring or skill exchange request and coordinate a meeting.
+                    </p>
+                </article>
+
+                <article class="step">
+                    <h3>3. Exchange</h3>
+                    <p>
+                        Collaborate 1-on-1, track sessions, and build verified peer review ratings.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Call to Action -->
+        <section class="join-cta">
+
+            <h2>Everyone has a skill worth sharing.</h2>
+
+            <p>
+                Start learning from your campus community today.
+            </p>
+
+            <a href="auth.html">Get Started Now</a>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <a href="index.html" class="logo">SkillMesh</a>
+
+        <p>Learn Together. Grow Together.</p>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="explore.html">Explore Students</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="sessions.html">Sessions</a>
+            <a href="reviews.html">Peer Reviews</a>
+            <a href="admin.html">Faculty / Admin Panel</a>
+        </div>
+
+        <p>
+            &copy; 2026 SkillMesh. Student skill exchange prototype.
+        </p>
+
+    </footer>
+
+    <script src="js/storage.js"></script>
+    <script>
+        // Dynamically enrich peer cards if students registered locally
+        document.addEventListener("DOMContentLoaded", function() {
+            try {
+                const storage = window.SkillMeshStorage;
+                if (!storage) return;
+                const students = storage.getStudents();
+                if (!students || students.length === 0) return;
+
+                const group1 = document.querySelector(".peer-marquee-group-1");
+                const group2 = document.querySelector(".peer-marquee-group-2");
+                if (!group1 || !group2) return;
+
+                // Sync newly created students if not already present in the marquee
+                students.forEach(student => {
+                    if (!student || !student.id || !student.name) return;
+                    const exists = group1.querySelector(`a[href*="id=${student.id}"]`);
+                    if (!exists && student.teachSkill) {
+                        const card1 = document.createElement("article");
+                        card1.className = "marquee-peer-card";
+                        card1.innerHTML = `
+                            <div class="peer-card-header">
+                                <div class="peer-card-avatar" aria-hidden="true">${student.name.trim().charAt(0).toUpperCase()}</div>
+                                <div class="peer-card-title">
+                                    <h3>${student.name}</h3>
+                                    <span>${student.course || "Student"} · Year ${student.year || "1"}</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-skills">
+                                <div class="peer-skill-row">
+                                    <strong>Teaches:</strong>
+                                    <span class="peer-skill-badge badge-teach">${student.teachSkill}</span>
+                                </div>
+                                <div class="peer-skill-row">
+                                    <strong>Learns:</strong>
+                                    <span class="peer-skill-badge badge-learn">${student.learnSkill || "New Skills"}</span>
+                                </div>
+                            </div>
+                            <div class="peer-card-meta">
+                                <span>📅 ${student.availability || "Flexible"}</span>
+                                <span style="color: #126343; font-weight: 700;">★ Active Peer</span>
+                            </div>
+                            <div class="peer-card-actions">
+                                <a href="profile.html?id=${encodeURIComponent(student.id)}" class="btn-peer-view">View Profile</a>
+                                <a href="requests.html?to=${encodeURIComponent(student.id)}" class="btn-peer-req">Request</a>
+                            </div>
+                        `;
+                        const card2 = card1.cloneNode(true);
+                        card2.querySelectorAll("a").forEach(a => a.setAttribute("tabindex", "-1"));
+                        group1.appendChild(card1);
+                        group2.appendChild(card2);
+                    }
+                });
+            } catch (err) {
+                console.error("Peer marquee sync error:", err);
+            }
+        });
+    </script>
+</body>
+</html>
