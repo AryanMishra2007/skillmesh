@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | SkillMesh</title>
+    <meta name="description" content="View alerts, session reminders, and updates on SkillMesh.">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .notifications-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .notif-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <nav aria-label="Main navigation">
+            <a href="index.html" class="logo">SkillMesh</a>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="explore.html">Explore</a>
+                <a href="requests.html">Requests</a>
+                <a href="sessions.html">Sessions</a>
+                <a href="reviews.html">Reviews</a>
+            </div>
+            <div class="nav-actions">
+                <a href="dashboard.html" class="btn btn-secondary btn-sm">
+                    My Dashboard
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-container">
+        <div class="notifications-container">
+            <div class="page-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <div>
+                    <h1>Notifications & Activity</h1>
+                    <p>Stay updated on learning requests, session confirmations, and feedback.</p>
+                </div>
+                <button type="button" id="mark-all-read-btn" class="btn btn-secondary btn-sm">
+                    Mark All as Read
+                </button>
+            </div>
+
+            <!-- Notifications list -->
+            <div id="notifications-list">
+                <!-- JavaScript renders notifications here -->
+            </div>
+
+            <div id="notifications-empty" class="empty-state" hidden>
+                <h3>You're all caught up!</h3>
+                <p>New alerts will appear here when peers interact with your profile or sessions.</p>
+                <a href="explore.html" class="btn btn-primary" style="margin-top: 8px;">Explore Peer Mentors</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <a href="index.html" class="logo">SkillMesh</a>
+        <p>Learn Together. Grow Together.</p>
+        <p>&copy; 2026 SkillMesh. Student skill exchange prototype.</p>
+    </footer>
+
+    <script src="js/storage.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const storage = window.SkillMeshStorage;
+            if (!storage) return;
+
+            const current = storage.getCurrentStudent();
+            if (!current) {
+                window.location.replace("auth.html");
+                return;
+            }
+
+            const list = document.getElementById("notifications-list");
+            const emptyState = document.getElementById("notifications-empty");
+            const markAllBtn = document.getElementById("mark-all-read-btn");
+
+            function getNotificationIcon(title) {
+                const initial = (title || "N").trim().charAt(0).toUpperCase();
+                return `<span style="font-weight: 800; font-size: 0.95rem;">${initial}</span>`;
+            }
+
+            function renderNotifications() {
+                const notifs = storage.getNotifications(current.id);
+                list.replaceChildren();
+
+                if (notifs.length === 0) {
+                    emptyState.hidden = false;
+                    return;
+                }
+                emptyState.hidden = true;
+
+                notifs.forEach(notif => {
+                    const card = document.createElement("article");
+                    card.className = "notification-card" + (notif.read ? "" : " unread");
+
+                    const iconBox = document.createElement("div");
+                    iconBox.className = "notif-icon";
+                    iconBox.innerHTML = getNotificationIcon(notif.title);
+
+                    const body = document.createElement("div");
+                    body.className = "notif-body";
+
+                    const heading = document.createElement("h4");
+                    heading.textContent = notif.title;
+
+                    const msg = document.createElement("p");
+                    msg.textContent = notif.message;
+
+                    const meta = document.createElement("div");
+                    meta.style.display = "flex";
+                    meta.style.justifyContent = "space-between";
+                    meta.style.alignItems = "center";
+                    meta.style.marginTop = "6px";
+
+                    const time = document.createElement("span");
+                    time.className = "notif-time";
+                    time.textContent = new Date(notif.createdAt).toLocaleDateString(undefined, {
+                        month: 'short',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+
+                    meta.appendChild(time);
+
+                    if (notif.link) {
+                        const linkBtn = document.createElement("a");
+                        linkBtn.href = notif.link;
+                        linkBtn.className = "btn btn-secondary btn-sm";
+                        linkBtn.style.padding = "4px 10px";
+                        linkBtn.style.fontSize = "0.78rem";
+                        linkBtn.textContent = "View Details";
+                        linkBtn.addEventListener("click", function () {
+                            storage.markNotificationRead(notif.id);
+                        });
+                        meta.appendChild(linkBtn);
+                    }
+
+                    body.append(heading, msg, meta);
+                    card.append(iconBox, body);
+
+                    card.addEventListener("click", function (e) {
+                        if (e.target.tagName !== "A") {
+                            storage.markNotificationRead(notif.id);
+                            card.classList.remove("unread");
+                        }
+                    });
+
+                    list.appendChild(card);
+                });
+            }
+
+            markAllBtn.addEventListener("click", function () {
+                const notifs = storage.getNotifications(current.id);
+                notifs.forEach(n => storage.markNotificationRead(n.id));
+                renderNotifications();
+            });
+
+            renderNotifications();
+        });
+    </script>
+</body>
+</html>
