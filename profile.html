@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile | SkillMesh</title>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    .profile-page {
+      max-width: 1000px;
+      margin: 45px auto;
+      padding: 0 20px 60px;
+    }
+
+    .profile-card {
+      background: #ffffff;
+      border: 1px solid #e4ebe6;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-banner {
+      height: 150px;
+      background: linear-gradient(120deg, #16865b, #b8e6c9);
+    }
+
+    .profile-content {
+      padding: 0 35px 35px;
+    }
+
+    .profile-avatar {
+      width: 100px;
+      height: 100px;
+      margin-top: -50px;
+      border: 5px solid white;
+      border-radius: 50%;
+      background: #16865b;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-weight: 700;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(22, 134, 91, 0.2);
+    }
+
+    .profile-name {
+      margin: 18px 0 5px;
+      font-size: 30px;
+      color: #17251d;
+    }
+
+    .profile-subtitle {
+      color: #65736a;
+      margin-bottom: 25px;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 25px 0;
+    }
+
+    .profile-detail {
+      padding: 20px;
+      border: 1px solid #e4ebe6;
+      border-radius: 12px;
+      background: #f8fbf8;
+    }
+
+    .profile-detail h3 {
+      font-size: 14px;
+      margin: 0 0 10px;
+      color: #65736a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .profile-detail p {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: #17251d;
+      overflow-wrap: anywhere;
+    }
+
+    .profile-bio {
+      line-height: 1.8;
+      color: #46564b;
+      margin: 25px 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: var(--surface);
+      padding: 16px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .profile-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .profile-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      background: #16865b;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid #16865b;
+      cursor: pointer;
+    }
+
+    .profile-button.secondary {
+      color: #16865b;
+      background: white;
+    }
+
+    .profile-message {
+      padding: 40px 30px;
+      background: white;
+      border: 1px dashed #B9CFC1;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .profile-page {
+        margin: 25px auto;
+        padding: 0 14px;
+      }
+
+      .profile-content {
+        padding: 0 20px 25px;
+      }
+
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-name {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <nav aria-label="Main navigation">
+      <a href="index.html" class="logo">SkillMesh</a>
+
+      <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="explore.html">Explore</a>
+        <a href="requests.html">Requests</a>
+        <a href="sessions.html">Sessions</a>
+        <a href="reviews.html">Reviews</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="auth.html" class="btn btn-secondary btn-sm">Log in / Join</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="profile-page">
+    <div id="profile-message" class="profile-message" hidden>
+      <h2>Profile not found</h2>
+      <p id="profile-error" style="margin: 12px 0 20px;">
+        This student profile could not be found in browser storage.
+      </p>
+      <a href="explore.html" class="profile-button">
+        Explore Students
+      </a>
+    </div>
+
+    <article id="profile-card" class="profile-card" hidden>
+      <div class="profile-banner"></div>
+
+      <div class="profile-content">
+        <div id="profile-avatar" class="profile-avatar">S</div>
+
+        <h1 id="profile-name" class="profile-name">
+          Student Name
+        </h1>
+
+        <p id="profile-subtitle" class="profile-subtitle">
+          Course and year
+        </p>
+
+        <h2 style="font-size: 1.15rem; margin-top: 18px;">About this student</h2>
+        <p id="profile-bio" class="profile-bio">
+          No introduction added yet.
+        </p>
+
+        <div class="profile-grid">
+          <section class="profile-detail">
+            <h3>
+              Skill they can teach
+            </h3>
+            <p id="profile-teach-skill">Not provided</p>
+          </section>
+
+          <section class="profile-detail">
+            <h3>
+              Skill they want to learn
+            </h3>
+            <p id="profile-learn-skill">Not provided</p>
+          </section>
+
+          <section class="profile-detail">
+            <h3>
+              Availability
+            </h3>
+            <p id="profile-availability">Not provided</p>
+          </section>
+
+          <section class="profile-detail">
+            <h3>
+              Learning model
+            </h3>
+            <p>Peer tutoring and skill exchange</p>
+          </section>
+        </div>
+
+        <div class="profile-actions">
+          <a
+            id="profile-action"
+            href="auth.html"
+            class="profile-button"
+          >
+            Request a Session
+          </a>
+
+          <a
+            href="explore.html"
+            class="profile-button secondary"
+          >
+            Back to Explore
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <a href="index.html" class="logo">SkillMesh</a>
+    <p>Learn Together. Grow Together.</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="sessions.html">Sessions</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="admin.html">Faculty / Admin Panel</a>
+    </div>
+    <p>&copy; 2026 SkillMesh. Student skill exchange prototype.</p>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
