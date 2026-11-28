@@ -1,0 +1,19 @@
+{
+  "name": "skillmesh",
+  "version": "1.0.0",
+  "description": "Student peer skill exchange and tutoring platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "peer-tutoring",
+    "skill-exchange",
+    "education"
+  ],
+  "author": "",
+  "license": "ISC",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

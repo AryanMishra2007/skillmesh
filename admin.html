@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Admin Portal | SkillMesh</title>
+    <meta name="description" content="College faculty and coordinator dashboard to monitor student peer tutoring.">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .admin-section {
+            margin-bottom: 36px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .admin-badge {
+            background: #142A21;
+            color: #8CE0B4;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <nav aria-label="Main navigation">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <a href="index.html" class="logo">SkillMesh</a>
+                <span class="admin-badge">Faculty / Admin Panel</span>
+            </div>
+            <div class="nav-links">
+                <a href="dashboard.html">Student Dashboard</a>
+                <a href="explore.html">Explore</a>
+                <a href="sessions.html">Sessions</a>
+                <a href="reviews.html">Reviews</a>
+            </div>
+            <div class="nav-actions">
+                <button type="button" id="reset-demo-btn" class="btn btn-danger btn-sm" title="Restore initial mock data for college presentation">
+                    Reset Demo Data
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-container">
+        <div class="page-header">
+            <h1>Campus Peer Tutoring Oversight</h1>
+            <p>Department coordinator monitoring interface for student registrations, peer interactions, and exchange logs.</p>
+        </div>
+
+        <!-- 1. Stats Counter Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h4>Registered Students</h4>
+                    <p id="stat-students">0</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h4>Total Requests</h4>
+                    <p id="stat-requests">0</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h4>Scheduled Sessions</h4>
+                    <p id="stat-sessions">0</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h4>Feedback Reviews</h4>
+                    <p id="stat-reviews">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Registered Students Management -->
+        <section class="admin-section">
+            <div class="admin-header">
+                <h2>Registered Student Directory</h2>
+                <span style="font-size: 0.88rem; color: var(--text-muted);">Manage and audit campus learner profiles</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table" id="students-table">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Program & Year</th>
+                            <th>Can Teach</th>
+                            <th>Wants to Learn</th>
+                            <th>Availability</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Rows rendered by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 3. Learning Sessions Activity Log -->
+        <section class="admin-section">
+            <div class="admin-header">
+                <h2>Peer Learning Sessions Audit</h2>
+                <span style="font-size: 0.88rem; color: var(--text-muted);">Recent collaborative peer sessions</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table" id="sessions-table">
+                    <thead>
+                        <tr>
+                            <th>Session ID</th>
+                            <th>Mentor / Teacher</th>
+                            <th>Learner</th>
+                            <th>Skill Subject</th>
+                            <th>Scheduled Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Rows rendered by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <a href="index.html" class="logo">SkillMesh</a>
+        <p>Learn Together. Grow Together.</p>
+        <p>&copy; 2026 SkillMesh. Student skill exchange prototype.</p>
+    </footer>
+
+    <script src="js/storage.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const storage = window.SkillMeshStorage;
+            if (!storage) return;
+
+            const statStudents = document.getElementById("stat-students");
+            const statRequests = document.getElementById("stat-requests");
+            const statSessions = document.getElementById("stat-sessions");
+            const statReviews = document.getElementById("stat-reviews");
+
+            const studentsTbody = document.querySelector("#students-table tbody");
+            const sessionsTbody = document.querySelector("#sessions-table tbody");
+            const resetBtn = document.getElementById("reset-demo-btn");
+
+            function refreshDashboard() {
+                const students = storage.getStudents();
+                const requests = storage.getRequests();
+                const sessions = storage.getSessions();
+                const reviews = storage.getReviews();
+
+                // Counters
+                statStudents.textContent = students.length;
+                statRequests.textContent = requests.length;
+                statSessions.textContent = sessions.filter(s => s.status === "scheduled").length;
+                statReviews.textContent = reviews.length;
+
+                // Render Students
+                studentsTbody.replaceChildren();
+                students.forEach(st => {
+                    const tr = document.createElement("tr");
+
+                    const tdName = document.createElement("td");
+                    tdName.innerHTML = `<strong>${st.name}</strong><br><span style="font-size: 0.78rem; color: var(--text-muted);">${st.id}</span>`;
+
+                    const tdCourse = document.createElement("td");
+                    tdCourse.textContent = `${st.course} (Yr ${st.year})`;
+
+                    const tdTeach = document.createElement("td");
+                    tdTeach.innerHTML = `<span class="status-badge status-accepted" style="font-size: 0.75rem;">${st.teachSkill}</span>`;
+
+                    const tdLearn = document.createElement("td");
+                    tdLearn.innerHTML = `<span class="status-badge status-scheduled" style="font-size: 0.75rem;">${st.learnSkill}</span>`;
+
+                    const tdAvail = document.createElement("td");
+                    tdAvail.textContent = st.availability || "Flexible";
+
+                    const tdAction = document.createElement("td");
+                    tdAction.style.whiteSpace = "nowrap";
+
+                    const viewLink = document.createElement("a");
+                    viewLink.href = "profile.html?id=" + encodeURIComponent(st.id);
+                    viewLink.className = "btn btn-secondary btn-sm";
+                    viewLink.textContent = "View";
+                    viewLink.style.marginRight = "6px";
+
+                    const deleteBtn = document.createElement("button");
+                    deleteBtn.type = "button";
+                    deleteBtn.className = "btn btn-danger btn-sm";
+                    deleteBtn.textContent = "Remove";
+                    deleteBtn.addEventListener("click", function () {
+                        if (confirm(`Remove student "${st.name}" from directory?`)) {
+                            storage.deleteStudent(st.id);
+                            refreshDashboard();
+                        }
+                    });
+
+                    tdAction.append(viewLink, deleteBtn);
+                    tr.append(tdName, tdCourse, tdTeach, tdLearn, tdAvail, tdAction);
+                    studentsTbody.appendChild(tr);
+                });
+
+                // Render Sessions
+                sessionsTbody.replaceChildren();
+                if (sessions.length === 0) {
+                    const emptyTr = document.createElement("tr");
+                    emptyTr.innerHTML = `<td colspan="6" style="text-align: center; color: var(--text-muted);">No recorded sessions.</td>`;
+                    sessionsTbody.appendChild(emptyTr);
+                } else {
+                    sessions.forEach(sess => {
+                        const teacher = storage.findStudent(sess.teacherId);
+                        const learner = storage.findStudent(sess.learnerId);
+
+                        const tr = document.createElement("tr");
+                        tr.innerHTML = `
+                            <td><code>${sess.id}</code></td>
+                            <td>${teacher ? teacher.name : "Peer Teacher"}</td>
+                            <td>${learner ? learner.name : "Peer Learner"}</td>
+                            <td><strong>${sess.skill}</strong></td>
+                            <td>${sess.date || "TBD"}</td>
+                            <td><span class="status-badge status-${sess.status}">${sess.status}</span></td>
+                        `;
+                        sessionsTbody.appendChild(tr);
+                    });
+                }
+            }
+
+            resetBtn.addEventListener("click", function () {
+                if (confirm("Reset all SkillMesh browser demo data to original default records? This is helpful to start clean for project evaluation.")) {
+                    storage.resetAllData();
+                    alert("Demo data successfully restored!");
+                    refreshDashboard();
+                }
+            });
+
+            refreshDashboard();
+        });
+    </script>
+</body>
+</html>
