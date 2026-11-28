@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peer Reviews & Feedback | SkillMesh</title>
+    <meta name="description" content="Read and submit peer tutoring reviews and ratings on SkillMesh.">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .reviews-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+            gap: 28px;
+            align-items: start;
+        }
+
+        @media (max-width: 860px) {
+            .reviews-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .review-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 16px;
+        }
+
+        .review-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .reviewer-info h3 {
+            font-size: 1.05rem;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+
+        .reviewer-info p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .review-comment {
+            font-size: 0.92rem;
+            color: var(--text);
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        .star-svg {
+            width: 18px;
+            height: 18px;
+            fill: #CBD8D0;
+            stroke: #F5A623;
+            stroke-width: 1.5;
+            transition: fill 0.15s ease;
+        }
+
+        .star-svg.filled {
+            fill: #F5A623;
+        }
+
+        .star-picker {
+            display: flex;
+            gap: 6px;
+            margin: 6px 0 12px;
+        }
+
+        .star-picker-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <nav aria-label="Main navigation">
+            <a href="index.html" class="logo">SkillMesh</a>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="explore.html">Explore</a>
+                <a href="requests.html">Requests</a>
+                <a href="sessions.html">Sessions</a>
+                <a href="reviews.html" style="color: var(--primary);">Reviews</a>
+            </div>
+            <div class="nav-actions">
+                <a href="notifications.html" title="Notifications" class="btn btn-secondary btn-sm">
+                    <span>Alerts</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-container">
+        <div class="page-header">
+            <h1>Peer Reviews & Ratings</h1>
+            <p>Constructive feedback from fellow students helps maintain quality and trust across our campus network.</p>
+        </div>
+
+        <div class="reviews-layout">
+            <!-- Left: Reviews List -->
+            <section>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <h2 style="font-size: 1.3rem;">Recent Feedback</h2>
+                    <span id="reviews-count" class="status-badge status-scheduled">0 Reviews</span>
+                </div>
+
+                <div id="reviews-list">
+                    <!-- JavaScript dynamically inserts review cards -->
+                </div>
+
+                <div id="no-reviews" class="empty-state" hidden>
+                    <h3>No peer reviews yet</h3>
+                    <p>Complete a peer learning session and be the first to submit a review.</p>
+                </div>
+            </section>
+
+            <!-- Right: Write a Review Form -->
+            <section>
+                <div class="form-panel" style="max-width: 100%;">
+                    <h2 style="font-size: 1.25rem; margin-bottom: 6px;">Submit Peer Review</h2>
+                    <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 20px;">
+                        Rate your peer tutor or learning partner based on their clarity, punctuality, and helpfulness.
+                    </p>
+
+                    <form id="add-review-form">
+                        <div class="form-group">
+                            <label for="review-partner">Peer Partner</label>
+                            <select id="review-partner" required>
+                                <option value="">Select a student</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="review-skill">Skill Covered</label>
+                            <input type="text" id="review-skill" placeholder="e.g. Python Basics, UI/UX" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Rating (1 to 5 Stars)</label>
+                            <div class="star-picker" id="star-picker" aria-label="Choose 1 to 5 stars">
+                                <button type="button" class="star-picker-btn" data-value="1" title="1 star">
+                                    <svg class="star-svg filled" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                                <button type="button" class="star-picker-btn" data-value="2" title="2 stars">
+                                    <svg class="star-svg filled" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                                <button type="button" class="star-picker-btn" data-value="3" title="3 stars">
+                                    <svg class="star-svg filled" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                                <button type="button" class="star-picker-btn" data-value="4" title="4 stars">
+                                    <svg class="star-svg filled" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                                <button type="button" class="star-picker-btn" data-value="5" title="5 stars">
+                                    <svg class="star-svg filled" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="review-feedback">Feedback & Comments</label>
+                            <textarea id="review-feedback" rows="4" placeholder="How was their explanation? What did you find most useful?" required minlength="10"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            Post Peer Review
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <a href="index.html" class="logo">SkillMesh</a>
+        <p>Learn Together. Grow Together.</p>
+        <p>&copy; 2026 SkillMesh. Student skill exchange prototype.</p>
+    </footer>
+
+    <script src="js/storage.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const storage = window.SkillMeshStorage;
+            if (!storage) return;
+
+            const current = storage.getCurrentStudent();
+            if (!current) {
+                window.location.replace("auth.html");
+                return;
+            }
+
+            const reviewsList = document.getElementById("reviews-list");
+            const noReviews = document.getElementById("no-reviews");
+            const countBadge = document.getElementById("reviews-count");
+            const partnerSelect = document.getElementById("review-partner");
+            const skillInput = document.getElementById("review-skill");
+            const starButtons = document.querySelectorAll(".star-picker-btn");
+            let selectedRating = 5;
+
+            // Populate student dropdown (excluding current user)
+            const allStudents = storage.getStudents();
+            allStudents.forEach(st => {
+                if (st.id !== current.id) {
+                    const opt = document.createElement("option");
+                    opt.value = st.id;
+                    opt.textContent = st.name + " (" + st.teachSkill + ")";
+                    partnerSelect.appendChild(opt);
+                }
+            });
+
+            // Handle prefilling via query parameters (e.g. from completed session)
+            const params = new URLSearchParams(window.location.search);
+            const prefillPartner = params.get("partner");
+            const prefillSkill = params.get("skill");
+            if (prefillPartner) partnerSelect.value = prefillPartner;
+            if (prefillSkill) skillInput.value = prefillSkill;
+
+            // Star Rating Picker interaction
+            starButtons.forEach(btn => {
+                btn.addEventListener("click", function () {
+                    selectedRating = parseInt(this.dataset.value, 10);
+                    updateStarPicker();
+                });
+            });
+
+            function updateStarPicker() {
+                starButtons.forEach(btn => {
+                    const val = parseInt(btn.dataset.value, 10);
+                    const svg = btn.querySelector("svg");
+                    if (val <= selectedRating) {
+                        svg.classList.add("filled");
+                    } else {
+                        svg.classList.remove("filled");
+                    }
+                });
+            }
+
+            function generateStarSVGs(count) {
+                let html = '<div class="star-rating">';
+                for (let i = 1; i <= 5; i++) {
+                    const filled = i <= count ? 'class="star-svg filled"' : 'class="star-svg"';
+                    html += `<svg ${filled} viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`;
+                }
+                html += '</div>';
+                return html;
+            }
+
+            function renderReviews() {
+                const reviews = storage.getReviews();
+                reviewsList.replaceChildren();
+
+                countBadge.textContent = reviews.length + (reviews.length === 1 ? " Review" : " Reviews");
+
+                if (reviews.length === 0) {
+                    noReviews.hidden = false;
+                    return;
+                }
+                noReviews.hidden = true;
+
+                reviews.slice().reverse().forEach(rev => {
+                    const recipient = storage.findStudent(rev.recipientId);
+                    const recipientName = recipient ? recipient.name : "Student";
+
+                    const card = document.createElement("article");
+                    card.className = "review-card";
+
+                    const top = document.createElement("div");
+                    top.className = "review-top";
+
+                    const info = document.createElement("div");
+                    info.className = "reviewer-info";
+                    info.innerHTML = `
+                        <h3>Review for <strong>${recipientName}</strong></h3>
+                        <p>By ${rev.reviewerName || "Peer Student"} • Skill: <strong>${rev.skill}</strong></p>
+                    `;
+
+                    const starsWrapper = document.createElement("div");
+                    starsWrapper.innerHTML = generateStarSVGs(rev.rating || 5);
+
+                    top.append(info, starsWrapper);
+
+                    const comment = document.createElement("p");
+                    comment.className = "review-comment";
+                    comment.textContent = rev.feedback;
+
+                    const date = document.createElement("p");
+                    date.style.fontSize = "0.78rem";
+                    date.style.color = "var(--text-muted)";
+                    date.style.marginTop = "10px";
+                    date.textContent = "Posted on " + new Date(rev.createdAt).toLocaleDateString(undefined, {
+                        month: 'short',
+                        day: 'numeric',
+                        year: 'numeric'
+                    });
+
+                    card.append(top, comment, date);
+                    reviewsList.appendChild(card);
+                });
+            }
+
+            // Form Submit
+            const form = document.getElementById("add-review-form");
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+
+                const partnerId = partnerSelect.value;
+                const skill = skillInput.value.trim();
+                const feedback = document.getElementById("review-feedback").value.trim();
+
+                if (!partnerId || !skill || !feedback) {
+                    alert("Please fill in all review details.");
+                    return;
+                }
+
+                storage.addReview({
+                    sessionId: params.get("session") || "session-manual",
+                    reviewerId: current.id,
+                    reviewerName: current.name,
+                    recipientId: partnerId,
+                    skill: skill,
+                    rating: selectedRating,
+                    feedback: feedback
+                });
+
+                // Notify recipient
+                storage.addNotification(partnerId, {
+                    title: "New Peer Review Received",
+                    message: `${current.name} left you a ${selectedRating}-star review for ${skill}!`,
+                    link: "reviews.html"
+                });
+
+                alert("Your review has been posted!");
+                form.reset();
+                selectedRating = 5;
+                updateStarPicker();
+                renderReviews();
+            });
+
+            renderReviews();
+        });
+    </script>
+</body>
+</html>
