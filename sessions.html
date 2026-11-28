@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Learning Sessions | SkillMesh</title>
+    <meta name="description" content="View and manage scheduled and completed student peer learning sessions.">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .session-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .session-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .session-title {
+            font-size: 1.25rem;
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .session-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            padding: 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text);
+        }
+
+        .meta-item span {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            display: block;
+        }
+
+        .session-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <nav aria-label="Main navigation">
+            <a href="index.html" class="logo">SkillMesh</a>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="explore.html">Explore</a>
+                <a href="requests.html">Requests</a>
+                <a href="sessions.html" style="color: var(--primary);">Sessions</a>
+                <a href="reviews.html">Reviews</a>
+            </div>
+            <div class="nav-actions">
+                <a href="notifications.html" title="Notifications" class="btn btn-secondary btn-sm">
+                    <span>Alerts</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-container">
+        <div class="page-header">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+                <div>
+                    <h1>My Learning Sessions</h1>
+                    <p>Track your scheduled 1-on-1 peer teaching and learning appointments.</p>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <a href="explore.html" class="btn btn-primary">
+                        Find Peer Tutor
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter tabs -->
+        <div class="request-tabs" style="margin-bottom: 24px;">
+            <button type="button" class="request-tab active" data-filter="all">All Sessions</button>
+            <button type="button" class="request-tab" data-filter="scheduled">Scheduled</button>
+            <button type="button" class="request-tab" data-filter="completed">Completed</button>
+        </div>
+
+        <!-- Session List Container -->
+        <div id="sessions-container">
+            <!-- JavaScript dynamically renders session cards here -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="sessions-empty" class="empty-state" hidden>
+            <h3>No learning sessions found</h3>
+            <p>Once you accept an incoming request or another student accepts your learning request, your sessions appear here.</p>
+            <a href="requests.html" class="btn btn-primary">Check Session Requests</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <a href="index.html" class="logo">SkillMesh</a>
+        <p>Learn Together. Grow Together.</p>
+        <p>&copy; 2026 SkillMesh. Student skill exchange prototype.</p>
+    </footer>
+
+    <script src="js/storage.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const storage = window.SkillMeshStorage;
+            if (!storage) return;
+
+            const current = storage.getCurrentStudent();
+            if (!current) {
+                window.location.replace("auth.html");
+                return;
+            }
+
+            const container = document.getElementById("sessions-container");
+            const emptyState = document.getElementById("sessions-empty");
+            const tabs = document.querySelectorAll(".request-tab");
+            let activeFilter = "all";
+
+            function renderSessions() {
+                const sessions = storage.getSessions();
+                // Filter sessions involving current user
+                const mySessions = sessions.filter(s => s.teacherId === current.id || s.learnerId === current.id);
+                
+                const filtered = mySessions.filter(s => {
+                    if (activeFilter === "all") return true;
+                    return s.status === activeFilter;
+                });
+
+                container.replaceChildren();
+
+                if (filtered.length === 0) {
+                    emptyState.hidden = false;
+                    container.hidden = true;
+                    return;
+                }
+
+                emptyState.hidden = true;
+                container.hidden = false;
+
+                filtered.forEach(session => {
+                    const isTeacher = session.teacherId === current.id;
+                    const partnerId = isTeacher ? session.learnerId : session.teacherId;
+                    const partner = storage.findStudent(partnerId);
+                    const partnerName = partner ? partner.name : "Peer Learner";
+                    const roleBadge = isTeacher ? "You are Mentoring" : "You are Learning";
+
+                    const card = document.createElement("article");
+                    card.className = "session-card";
+
+                    // Header
+                    const header = document.createElement("div");
+                    header.className = "session-header";
+
+                    const titleBox = document.createElement("div");
+                    const title = document.createElement("div");
+                    title.className = "session-title";
+                    title.textContent = session.topic || ("Skill Study: " + session.skill);
+
+                    const subRole = document.createElement("div");
+                    subRole.style.fontSize = "0.85rem";
+                    subRole.style.color = "var(--text-muted)";
+                    subRole.style.marginTop = "4px";
+                    subRole.textContent = roleBadge + " • Partner: " + partnerName;
+
+                    titleBox.append(title, subRole);
+
+                    const statusPill = document.createElement("span");
+                    statusPill.className = "status-badge status-" + session.status;
+                    statusPill.textContent = session.status;
+
+                    header.append(titleBox, statusPill);
+
+                    // Meta grid
+                    const metaGrid = document.createElement("div");
+                    metaGrid.className = "session-meta-grid";
+
+                    // Skill item
+                    const skillItem = document.createElement("div");
+                    skillItem.className = "meta-item";
+                    skillItem.innerHTML = `
+                        <div>
+                            <span>Skill Domain</span>
+                            <strong>${session.skill}</strong>
+                        </div>
+                    `;
+
+                    // Time item
+                    const timeItem = document.createElement("div");
+                    timeItem.className = "meta-item";
+                    timeItem.innerHTML = `
+                        <div>
+                            <span>Scheduled Date</span>
+                            <strong>${session.date || "TBD"}</strong>
+                        </div>
+                    `;
+
+                    // Location item
+                    const locItem = document.createElement("div");
+                    locItem.className = "meta-item";
+                    locItem.innerHTML = `
+                        <div>
+                            <span>Meeting Venue / Link</span>
+                            <strong>${session.location || "Campus Library Study Room"}</strong>
+                        </div>
+                    `;
+
+                    metaGrid.append(skillItem, timeItem, locItem);
+
+                    // Actions
+                    const actions = document.createElement("div");
+                    actions.className = "session-actions";
+
+                    if (session.status === "scheduled") {
+                        const chatBtn = document.createElement("a");
+                        chatBtn.href = "chat.html?session=" + encodeURIComponent(session.id);
+                        chatBtn.className = "btn btn-primary btn-sm";
+                        chatBtn.textContent = "Open Peer Chat";
+                        actions.appendChild(chatBtn);
+
+                        const completeBtn = document.createElement("button");
+                        completeBtn.type = "button";
+                        completeBtn.className = "btn btn-secondary btn-sm";
+                        completeBtn.textContent = "Mark Completed";
+                        completeBtn.addEventListener("click", function () {
+                            if (confirm("Mark this peer session with " + partnerName + " as completed? This will close the peer chat.")) {
+                                storage.updateSessionStatus(session.id, "completed");
+                                storage.sendMessage(session.id, current.id, "System", "Session marked as completed. Chat is closed.");
+                                storage.addNotification(partnerId, {
+                                    title: "Session Completed",
+                                    message: `${current.name} marked your session on ${session.skill} as completed. Chat is closed. Feel free to leave a peer review!`,
+                                    link: "reviews.html"
+                                });
+                                renderSessions();
+                            }
+                        });
+                        actions.appendChild(completeBtn);
+                    } else if (session.status === "completed") {
+                        const chatHistoryBtn = document.createElement("a");
+                        chatHistoryBtn.href = "chat.html?session=" + encodeURIComponent(session.id);
+                        chatHistoryBtn.className = "btn btn-secondary btn-sm";
+                        chatHistoryBtn.textContent = "Chat History (Closed)";
+                        actions.appendChild(chatHistoryBtn);
+
+                        const reviewBtn = document.createElement("a");
+                        reviewBtn.href = "reviews.html?partner=" + encodeURIComponent(partnerId) + "&skill=" + encodeURIComponent(session.skill) + "&session=" + encodeURIComponent(session.id);
+                        reviewBtn.className = "btn btn-primary btn-sm";
+                        reviewBtn.textContent = "Write Peer Review";
+                        actions.appendChild(reviewBtn);
+                    }
+
+                    const partnerProfileBtn = document.createElement("a");
+                    partnerProfileBtn.href = "profile.html?id=" + encodeURIComponent(partnerId);
+                    partnerProfileBtn.className = "btn btn-secondary btn-sm";
+                    partnerProfileBtn.textContent = "View Partner Profile";
+                    actions.appendChild(partnerProfileBtn);
+
+                    card.append(header, metaGrid, actions);
+                    container.appendChild(card);
+                });
+            }
+
+            tabs.forEach(tab => {
+                tab.addEventListener("click", function () {
+                    tabs.forEach(t => t.classList.remove("active"));
+                    this.classList.add("active");
+                    activeFilter = this.dataset.filter;
+                    renderSessions();
+                });
+            });
+
+            renderSessions();
+        });
+    </script>
+</body>
+</html>
